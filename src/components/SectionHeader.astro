@@ -1,0 +1,27 @@
+---
+interface Props {
+  number: string
+  title: string
+  meta?: string
+}
+
+const { number, title, meta } = Astro.props
+---
+
+<div class="mb-7 flex items-center gap-3">
+  <h2
+    class="flex items-center gap-2 font-mono text-[11px] font-medium tracking-[0.16em] uppercase"
+  >
+    <span class="text-accent">// {number}</span>
+    <span class="text-subtle-foreground/60" aria-hidden="true">—</span>
+    <span class="text-muted-foreground">{title}</span>
+  </h2>
+  <div class="bg-border/70 h-px flex-1" aria-hidden="true"></div>
+  {
+    meta && (
+      <span class="text-subtle-foreground font-mono text-[10px] tracking-[0.08em] uppercase tabular-nums">
+        {meta}
+      </span>
+    )
+  }
+</div>

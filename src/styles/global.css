@@ -11,6 +11,7 @@
     'Liberation Mono', 'Courier New', monospace;
 
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
 
   --color-primary: var(--primary);
@@ -18,6 +19,11 @@
 
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
+  --color-subtle-foreground: var(--subtle-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-border: var(--accent-border);
 
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
@@ -44,40 +50,98 @@
 
 :root {
   --background: oklch(90.365% 0.0001 271.152);
+  --surface: oklch(0.875 0 0);
   --foreground: oklch(0.15 0 0);
 
   --primary: oklch(0.25 0 0);
   --primary-foreground: oklch(0.97 0 0);
 
   --muted: oklch(0.85 0 0);
-  --muted-foreground: oklch(0.35 0 0);
+  --muted-foreground: oklch(0.36 0 0);
+  --subtle-foreground: oklch(0.46 0 0);
 
-  --border: oklch(0.75 0 0);
-  --ring: oklch(0.40 0 0);
+  --accent: oklch(0.44 0.135 256);
+  --accent-soft: oklch(0.44 0.135 256 / 9%);
+  --accent-border: oklch(0.44 0.135 256 / 32%);
 
-  --destructive: oklch(0.55 0.20 27.3);
+  --border: oklch(0.76 0 0);
+  --ring: oklch(0.4 0 0);
+
+  --destructive: oklch(0.55 0.2 27.3);
   --destructive-foreground: oklch(0.98 0 0);
 }
 
 [data-theme='dark'] {
   --background: oklch(0.145 0 0);
+  --surface: oklch(0.175 0 0);
   --foreground: oklch(0.985 0 0);
+
   --primary: oklch(0.922 0 0);
   --primary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
+
+  --muted: oklch(0.24 0 0);
+  --muted-foreground: oklch(0.68 0 0);
+  --subtle-foreground: oklch(0.52 0 0);
+
+  --accent: oklch(0.79 0.145 78);
+  --accent-soft: oklch(0.79 0.145 78 / 12%);
+  --accent-border: oklch(0.79 0.145 78 / 38%);
+
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
   --ring: oklch(0.556 0 0);
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    @apply border-border outline-ring/50 tracking-tight;
+    @apply border-border outline-ring/50;
   }
+}
+
+.mono-tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0.125rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+  background-color: color-mix(in oklab, var(--muted) 35%, transparent);
+  transition:
+    color 150ms ease,
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.mono-tag:hover {
+  color: var(--foreground);
+  border-color: color-mix(in oklab, var(--foreground) 30%, transparent);
+}
+
+.mono-tag-accent {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--accent-border);
+  border-radius: 2px;
+  padding: 0.125rem 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.625rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background-color: var(--accent-soft);
 }

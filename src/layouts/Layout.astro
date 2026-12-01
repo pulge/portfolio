@@ -1,6 +1,7 @@
 ---
+import ArchitecturalBackdrop from '@/components/ArchitecturalBackdrop.astro'
 import Head from '@/components/Head.astro'
-import Navbar from '@/components/Navbar.astro'
+import Sidebar from '@/components/Sidebar.astro'
 import { SITE } from '@/consts'
 import { cn } from '@/lib/utils'
 import '@/styles/global.css'
@@ -8,9 +9,10 @@ import '@/styles/typography.css'
 
 interface Props {
   class?: string
+  isHome?: boolean
 }
 
-const { class: className } = Astro.props
+const { class: className, isHome = false } = Astro.props
 ---
 
 <!doctype html>
@@ -21,26 +23,19 @@ const { class: className } = Astro.props
   <Head>
     <slot name="head" />
   </Head>
-  <body class="flex min-h-screen flex-col font-sans antialiased">
-    <!-- Fading top background -->
-    <div class="absolute inset-0 top-0 left-0 right-0 h-[300px] overflow-hidden z-0 pointer-events-none">
-      <div class="h-full w-full bg-linear-to-b from-primary/5 to-transparent"></div>
+  <body class="bg-background text-foreground flex min-h-screen flex-col font-sans antialiased">
+    <Sidebar isHome={isHome} />
+
+    <div class="relative flex min-h-screen flex-1 flex-col overflow-x-clip lg:pl-[228px]">
+      <ArchitecturalBackdrop />
+      <main
+        class={cn(
+          'relative z-10 mx-auto flex w-full max-w-[740px] grow flex-col px-5 sm:px-10',
+          className,
+        )}
+      >
+        <slot />
+      </main>
     </div>
-
-    <!-- <header class="sticky top-0 z-50 w-full">
-      <slot name="subposts-navigation" />
-      <slot name="table-of-contents" />
-    </header> -->
-
-    <main
-      class={cn('w-full mx-auto flex grow flex-col px-4 mb-24 max-w-3xl', className)}
-    >
-      <!-- <ScrollTop /> -->
-      <slot />
-    </main>
-
-    <Navbar />
-    <!-- <Footer /> -->
   </body>
 </html>
-

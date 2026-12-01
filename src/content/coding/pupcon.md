@@ -1,9 +1,9 @@
 ---
-title: 'PUPCON: Centralized Accreditation Portal for PUP San Juan Campus'
-description: '[Not Deployed / Confidential] This is a website of DMS and CMS combined, dedicated to help the faculties and staffs in a college campus. A capstone project that I am helping and working on.'
-tags: ['Web Development', 'Document Management System','Content Management System','Laravel', 'TypeScript', 'Tailwind CSS', 'Sass', 'PostgreSQL']
+title: 'PUPSJ Connect: Centralized Accreditation Portal'
+description: 'Freelanced to build a centralized accreditation portal for PUP San Juan managing 2,400+ documents across 8 accreditation areas with role-based access, version tracking, and multi-stage review. Recognized as Best in Capstone.'
+tags: ['Laravel', 'React', 'TypeScript', 'PostgreSQL', 'Microsoft Azure']
 image: '../../../public/static/projects/pupcon.png'
-# link: 'https://example.com'
-startDate: '2025-02-06'
-# endDate: '2025-01-16'
+link: 'https://github.com/zero-index-developers/pupcon'
+startDate: '2024-07-01'
+endDate: '2025-12-01'
 ---

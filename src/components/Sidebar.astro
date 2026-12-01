@@ -1,0 +1,235 @@
+---
+import ThemeToggle from '@/components/ThemeToggle.astro'
+import { PROFILE } from '@/consts'
+import { Icon } from 'astro-icon/components'
+
+interface Props {
+  isHome?: boolean
+}
+
+const { isHome = false } = Astro.props
+
+const sectionLinks = [
+  { id: 'experience', num: '01', label: 'experience' },
+  { id: 'certifications', num: '02', label: 'certifications' },
+  { id: 'skills', num: '03', label: 'skills' },
+  { id: 'projects', num: '04', label: 'projects' },
+  { id: 'events', num: '05', label: 'presales & events' },
+]
+
+const externalLinks = [
+  {
+    href: PROFILE.github,
+    label: 'github',
+    icon: 'lucide:github',
+    external: true,
+    download: false,
+  },
+  {
+    href: PROFILE.linkedin,
+    label: 'linkedin',
+    icon: 'lucide:linkedin',
+    external: true,
+    download: false,
+  },
+  {
+    href: `mailto:${PROFILE.email}`,
+    label: 'email',
+    icon: 'lucide:mail',
+    external: false,
+    download: false,
+  },
+  {
+    href: PROFILE.cvHref,
+    label: 'cv pdf',
+    icon: 'lucide:file-down',
+    external: false,
+    download: true,
+  },
+]
+---
+
+<!-- Desktop Fixed Left Rail -->
+<aside
+  class="bg-background border-border fixed inset-y-0 left-0 z-40 hidden w-[228px] flex-col border-r px-7 py-9 lg:flex"
+  aria-label="Primary sidebar navigation"
+>
+  <div class="flex flex-col gap-1">
+    <a
+      href="/"
+      class="text-foreground text-[14px] font-semibold tracking-tight transition-opacity hover:opacity-80"
+    >
+      {PROFILE.shortName}
+    </a>
+    <span class="text-subtle-foreground font-mono text-[10px] tracking-[0.06em]">
+      Pasig City, PH
+    </span>
+  </div>
+
+  <!-- Numbered Section Nav -->
+  <nav class="mt-8 flex flex-col gap-2.5" aria-label="Page sections">
+    {
+      sectionLinks.map((item) => (
+        <a
+          href={isHome ? `#${item.id}` : `/#${item.id}`}
+          data-section-link={item.id}
+          class="group text-muted-foreground hover:text-foreground flex items-center gap-3 font-mono text-[11.5px] transition-colors"
+        >
+          <span
+            data-section-num
+            class="text-subtle-foreground group-hover:text-foreground w-4 text-[10px] tabular-nums transition-colors"
+          >
+            {item.num}
+          </span>
+          <span class="tracking-[0.01em]">{item.label}</span>
+          <span
+            data-section-dot
+            class="bg-accent ml-auto size-1.5 rounded-full opacity-0 transition-opacity"
+          />
+        </a>
+      ))
+    }
+  </nav>
+
+  <div class="bg-border my-6 h-px w-full" role="separator"></div>
+
+  <!-- External & CV Links -->
+  <div class="flex flex-col gap-2.5">
+    {
+      externalLinks.map((link) => (
+        <a
+          href={link.href}
+          target={link.external ? '_blank' : undefined}
+          rel={link.external ? 'noopener noreferrer' : undefined}
+          download={link.download ? PROFILE.cvFileName : undefined}
+          class="text-muted-foreground hover:text-foreground flex items-center gap-2.5 font-mono text-[11.5px] transition-colors"
+        >
+          <Icon name={link.icon} class="size-3.5 shrink-0 opacity-75" />
+          <span>{link.label}</span>
+        </a>
+      ))
+    }
+  </div>
+
+  <!-- Footer Utility Row -->
+  <div
+    class="border-border/80 mt-auto flex items-center justify-between border-t pt-5"
+  >
+    <span class="text-subtle-foreground font-mono text-[10.5px]">theme</span>
+    <ThemeToggle
+      class="border-border text-muted-foreground hover:bg-muted/60 hover:text-foreground size-7 rounded-[2px] border transition-colors"
+    />
+  </div>
+</aside>
+
+<!-- Mobile Sticky Header -->
+<header
+  class="bg-background/90 border-border sticky top-0 z-40 border-b backdrop-blur-md lg:hidden"
+>
+  <div class="flex items-center justify-between px-5 py-3">
+    <a
+      href="/"
+      class="text-foreground text-[14px] font-semibold tracking-tight"
+    >
+      {PROFILE.shortName}
+    </a>
+    <div class="flex items-center gap-3">
+      <a
+        href={PROFILE.cvHref}
+        download={PROFILE.cvFileName}
+        class="border-border text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 rounded-[2px] border px-2 py-1 font-mono text-[10.5px] uppercase tracking-[0.06em] transition-colors"
+      >
+        <Icon name="lucide:file-down" class="size-3" />
+        <span>CV</span>
+      </a>
+      <ThemeToggle
+        class="border-border text-muted-foreground hover:bg-muted/60 hover:text-foreground size-7 rounded-[2px] border transition-colors"
+      />
+    </div>
+  </div>
+  <nav
+    class="border-border/60 flex items-center gap-4 overflow-x-auto border-t px-5 py-2"
+    aria-label="Mobile section navigation"
+  >
+    {
+      sectionLinks.map((item) => (
+        <a
+          href={isHome ? `#${item.id}` : `/#${item.id}`}
+          data-section-link={item.id}
+          class="text-muted-foreground hover:text-foreground flex shrink-0 items-center gap-1.5 font-mono text-[11px] whitespace-nowrap transition-colors"
+        >
+          <span class="text-subtle-foreground text-[10px] tabular-nums">
+            {item.num}
+          </span>
+          <span>{item.label}</span>
+        </a>
+      ))
+    }
+  </nav>
+</header>
+
+<script>
+  let sectionObserver: IntersectionObserver | null = null
+
+  function initSectionSpy() {
+    sectionObserver?.disconnect()
+    sectionObserver = null
+
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>('section[data-spy-section]'),
+    )
+    const links = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>('[data-section-link]'),
+    )
+
+    if (!sections.length || !links.length) return
+
+    const visibleIds = new Set<string>()
+
+    const renderActive = () => {
+      links.forEach((link) => {
+        const id = link.dataset.sectionLink ?? ''
+        const isMatch = visibleIds.has(id)
+        link.classList.toggle('text-foreground', isMatch)
+        link.classList.toggle('font-medium', isMatch)
+        link.classList.toggle('text-muted-foreground', !isMatch)
+
+        const dot = link.querySelector('[data-section-dot]')
+        if (dot) {
+          dot.classList.toggle('opacity-100', isMatch)
+          dot.classList.toggle('opacity-0', !isMatch)
+        }
+
+        const num = link.querySelector('[data-section-num]')
+        if (num) {
+          num.classList.toggle('text-accent', isMatch)
+          num.classList.toggle('text-subtle-foreground', !isMatch)
+        }
+      })
+    }
+
+    sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.id
+          if (!id) return
+          if (entry.isIntersecting) {
+            visibleIds.add(id)
+          } else {
+            visibleIds.delete(id)
+          }
+        })
+        renderActive()
+      },
+      {
+        rootMargin: '-6% 0px -6% 0px',
+        threshold: 0,
+      },
+    )
+
+    sections.forEach((section) => sectionObserver!.observe(section))
+  }
+
+  initSectionSpy()
+  document.addEventListener('astro:after-swap', initSectionSpy)
+</script>

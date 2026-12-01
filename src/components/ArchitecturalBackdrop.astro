@@ -1,0 +1,95 @@
+---
+// Minimalist monochrome architectural backdrop:
+// subtle top drafting grid with soft vertical fade, side column guide rails,
+// and crisp geometric registration marks in the negative space.
+---
+
+<div
+  class="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none lg:left-[228px]"
+  aria-hidden="true"
+>
+  <!-- Top Architectural Grid with Soft Vertical Fade -->
+  <div
+    class="architectural-grid absolute inset-x-0 top-0 h-[440px]"
+  >
+  </div>
+
+  <!-- Subtle Centered Column Framing Rails (matches 740px main column) -->
+  <div
+    class="border-border/30 mx-auto hidden h-full w-full max-w-[740px] border-x sm:block"
+  >
+  </div>
+
+  <!-- Minimalist Geometric Drafting Marks in Upper Negative Space -->
+  <svg
+    class="text-foreground/[0.08] dark:text-foreground/[0.07] absolute top-0 right-0 hidden h-[420px] w-[520px] md:block"
+    viewBox="0 0 520 420"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <!-- Offset architectural frame boxes -->
+    <rect x="264" y="40" width="192" height="128" stroke="currentColor" stroke-width="1" />
+    <rect x="328" y="104" width="128" height="128" stroke="currentColor" stroke-width="1" />
+
+    <!-- Subtle diagonal guide line inside primary box -->
+    <line
+      x1="264"
+      y1="168"
+      x2="456"
+      y2="40"
+      stroke="currentColor"
+      stroke-width="1"
+      stroke-dasharray="3 5"
+    />
+
+    <!-- Extended drafting hairlines -->
+    <line x1="160" y1="104" x2="520" y2="104" stroke="currentColor" stroke-width="1" />
+    <line x1="328" y1="0" x2="328" y2="300" stroke="currentColor" stroke-width="1" />
+
+    <!-- Crisp crosshair registration ticks -->
+    <g stroke="currentColor" stroke-width="1" opacity="1.6">
+      <line x1="258" y1="40" x2="270" y2="40" />
+      <line x1="264" y1="34" x2="264" y2="46" />
+
+      <line x1="450" y1="232" x2="462" y2="232" />
+      <line x1="456" y1="226" x2="456" y2="238" />
+
+      <line x1="322" y1="104" x2="334" y2="104" />
+      <line x1="328" y1="98" x2="328" y2="110" />
+    </g>
+
+    <!-- Quiet filled monochrome micro-squares at key vertices -->
+    <rect x="262.5" y="166.5" width="3" height="3" fill="currentColor" />
+    <rect x="454.5" y="38.5" width="3" height="3" fill="currentColor" />
+  </svg>
+</div>
+
+<style>
+  .architectural-grid {
+    background-image:
+      linear-gradient(
+        to right,
+        color-mix(in oklab, var(--foreground) 5.5%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        to bottom,
+        color-mix(in oklab, var(--foreground) 5.5%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 64px 64px;
+    background-position: top center;
+    mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.5) 55%,
+      transparent 100%
+    );
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.9) 0%,
+      rgba(0, 0, 0, 0.5) 55%,
+      transparent 100%
+    );
+  }
+</style>

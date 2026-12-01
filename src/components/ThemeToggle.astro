@@ -9,11 +9,17 @@ interface Props {
 const { class: className } = Astro.props
 ---
 
-<div id="theme-toggle" class={cn('grid place-items-center', className)}>
-  <Icon name="lucide:sun" class="size-4 dark:hidden" />
-  <Icon name="lucide:moon" class="absolute hidden size-4 dark:block" />
+<button
+  type="button"
+  data-theme-toggle
+  class={cn('relative grid place-items-center cursor-pointer', className)}
+  aria-label="Toggle color theme"
+  title="Toggle theme"
+>
+  <Icon name="lucide:sun" class="size-3.5 dark:hidden" />
+  <Icon name="lucide:moon" class="hidden size-3.5 dark:block" />
   <span class="sr-only">Toggle theme</span>
-</div>
+</button>
 
 <script is:inline data-astro-rerun>
   ;(() => {
@@ -65,27 +71,27 @@ const { class: className } = Astro.props
         ],
       },
       {
-        duration: 500,
+        duration: 420,
         easing: 'ease-in-out',
         pseudoElement: '::view-transition-new(root)',
       },
     )
   }
 
-  function initThemeToggle() {
-    const toggle = document.getElementById('theme-toggle')
-    if (toggle) {
-      toggle.removeEventListener('click', handleToggleClick as any)
-      toggle.addEventListener('click', handleToggleClick as any)
-    }
+  function initThemeToggles() {
+    const toggles = document.querySelectorAll<HTMLElement>('[data-theme-toggle]')
+    toggles.forEach((toggle) => {
+      toggle.removeEventListener('click', handleToggleClick)
+      toggle.addEventListener('click', handleToggleClick)
+    })
   }
 
-  initThemeToggle()
+  initThemeToggles()
 
   document.addEventListener('astro:after-swap', () => {
-    const storedTheme = localStorage.getItem('theme') || 'light'
+    const storedTheme = localStorage.getItem('theme') || 'dark'
     document.documentElement.setAttribute('data-theme', storedTheme)
-    initThemeToggle()
+    initThemeToggles()
   })
 </script>
 
