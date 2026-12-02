@@ -57,6 +57,7 @@ const heroLinks = [
     <!-- Top Section / Hero -->
     <header class="relative pt-12 pb-16 sm:pt-16 sm:pb-20">
       <h1
+        data-hero-name
         class="text-foreground text-[26px] leading-[1.15] font-semibold tracking-tight sm:text-[30px]"
       >
         {PROFILE.name}
@@ -334,21 +335,21 @@ const heroLinks = [
                     </span>
                   </div>
 
-                  <!-- Problem / Role & Approach -->
-                  <dl class="mt-4 grid grid-cols-1 gap-3.5 text-[13.5px] leading-[1.65]">
-                    <div>
-                      <dt class="text-subtle-foreground mb-1 font-mono text-[10px] tracking-[0.12em] uppercase">
-                        Problem
-                      </dt>
-                      <dd class="text-muted-foreground">{project.problem}</dd>
-                    </div>
-                    <div>
-                      <dt class="text-subtle-foreground mb-1 font-mono text-[10px] tracking-[0.12em] uppercase">
-                        Role &amp; Architecture
-                      </dt>
-                      <dd class="text-foreground/85">{project.approach}</dd>
-                    </div>
-                  </dl>
+                  <!-- Brief Summary & Bulleted Highlights -->
+                  <p class="text-muted-foreground mt-3.5 text-[13.5px] leading-[1.6]">
+                    {project.summary}
+                  </p>
+                  <ul class="mt-2.5 space-y-1.5 text-[13px] leading-[1.6]">
+                    {project.highlights.map((bullet) => (
+                      <li class="text-foreground/85 flex items-start gap-2">
+                        <span
+                          class="bg-muted-foreground/60 mt-[8px] size-1 shrink-0 rounded-full"
+                          aria-hidden="true"
+                        />
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
 
                   <!-- Stack Tags -->
                   <div class="mt-4 flex flex-wrap gap-1.5">
@@ -421,24 +422,22 @@ const heroLinks = [
               </span>
             </div>
 
-            <dl class="mt-4 grid grid-cols-1 gap-3.5 text-[13.5px] leading-[1.65]">
-              <div>
-                <dt class="text-subtle-foreground mb-1 font-mono text-[10px] tracking-[0.12em] uppercase">
-                  Problem
-                </dt>
-                <dd class="text-muted-foreground">
-                  {ENTERPRISE_PROJECT.problem}
-                </dd>
-              </div>
-              <div>
-                <dt class="text-subtle-foreground mb-1 font-mono text-[10px] tracking-[0.12em] uppercase">
-                  Approach
-                </dt>
-                <dd class="text-foreground/85">
-                  {ENTERPRISE_PROJECT.approach}
-                </dd>
-              </div>
-            </dl>
+            <p class="text-muted-foreground mt-3.5 text-[13.5px] leading-[1.6]">
+              {ENTERPRISE_PROJECT.summary}
+            </p>
+            <ul class="mt-2.5 space-y-1.5 text-[13px] leading-[1.6]">
+              {
+                ENTERPRISE_PROJECT.highlights.map((bullet) => (
+                  <li class="text-foreground/85 flex items-start gap-2">
+                    <span
+                      class="bg-muted-foreground/60 mt-[8px] size-1 shrink-0 rounded-full"
+                      aria-hidden="true"
+                    />
+                    <span>{bullet}</span>
+                  </li>
+                ))
+              }
+            </ul>
 
             <div class="mt-4 flex flex-wrap gap-1.5">
               {

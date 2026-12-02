@@ -129,7 +129,13 @@ const externalLinks = [
   <div class="flex items-center justify-between px-5 py-3">
     <a
       href="/"
-      class="text-foreground text-[14px] font-semibold tracking-tight"
+      data-mobile-brand
+      class:list={[
+        'text-foreground text-[14px] font-semibold tracking-tight transition-all duration-200',
+        isHome && 'pointer-events-none -translate-y-1 opacity-0',
+      ]}
+      aria-hidden={isHome ? 'true' : undefined}
+      tabindex={isHome ? -1 : undefined}
     >
       {PROFILE.shortName}
     </a>
@@ -170,6 +176,48 @@ const externalLinks = [
 
 <script>
   let sectionObserver: IntersectionObserver | null = null
+  let heroNameObserver: IntersectionObserver | null = null
+
+  function initMobileBrandReveal() {
+    heroNameObserver?.disconnect()
+    heroNameObserver = null
+
+    const mobileBrand = document.querySelector<HTMLAnchorElement>(
+      '[data-mobile-brand]',
+    )
+    const heroName = document.querySelector<HTMLElement>('[data-hero-name]')
+    if (!mobileBrand || !heroName) return
+
+    const setVisible = (visible: boolean) => {
+      mobileBrand.classList.toggle('opacity-100', visible)
+      mobileBrand.classList.toggle('translate-y-0', visible)
+      mobileBrand.classList.toggle('pointer-events-auto', visible)
+      mobileBrand.classList.toggle('opacity-0', !visible)
+      mobileBrand.classList.toggle('-translate-y-1', !visible)
+      mobileBrand.classList.toggle('pointer-events-none', !visible)
+      if (visible) {
+        mobileBrand.removeAttribute('aria-hidden')
+        mobileBrand.removeAttribute('tabindex')
+      } else {
+        mobileBrand.setAttribute('aria-hidden', 'true')
+        mobileBrand.setAttribute('tabindex', '-1')
+      }
+    }
+
+    heroNameObserver = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (!entry) return
+        setVisible(!entry.isIntersecting)
+      },
+      {
+        rootMargin: '-88px 0px 0px 0px',
+        threshold: 0,
+      },
+    )
+
+    heroNameObserver.observe(heroName)
+  }
 
   function initSectionSpy() {
     sectionObserver?.disconnect()
@@ -231,5 +279,9 @@ const externalLinks = [
   }
 
   initSectionSpy()
-  document.addEventListener('astro:after-swap', initSectionSpy)
+  initMobileBrandReveal()
+  document.addEventListener('astro:after-swap', () => {
+    initSectionSpy()
+    initMobileBrandReveal()
+  })
 </script>

@@ -6,8 +6,8 @@ export interface ProjectCaseStudy {
   period: string
   badge: string
   highlightBadge?: boolean
-  problem: string
-  approach: string
+  summary: string
+  highlights: string[]
   stack: string[]
   demoUrl?: string
   demoLabel?: string
@@ -56,10 +56,13 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
     period: 'JUL 2024 – DEC 2025',
     badge: 'BEST IN CAPSTONE',
     highlightBadge: true,
-    problem:
-      'Manual document filing and scattered review cycles across 8 accreditation areas at PUP San Juan made evidence tracking, version control, and evaluator readiness slow and error-prone.',
-    approach:
-      'Freelanced to build a centralized accreditation portal deployed on Microsoft Azure with role-based access (admin, faculty, evaluator), version tracking, and multi-stage review handling 2,400+ documents across 8 accreditation areas in live accreditation cycles. Coordinated UAT with faculty, evaluators, and QA staff ahead of go-live.',
+    summary:
+      'Centralized accreditation portal for PUP San Juan replacing manual filing across 8 accreditation areas.',
+    highlights: [
+      'Freelanced to build role-based workflows (admin, faculty, evaluator), version tracking, and multi-stage review on Microsoft Azure.',
+      'Managed 2,400+ documents across 8 accreditation areas during live accreditation cycles.',
+      'Coordinated UAT with faculty, evaluators, and QA staff ahead of campus go-live.',
+    ],
     stack: [
       'Laravel',
       'React',
@@ -76,10 +79,13 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
     role: 'Solo Full-Stack Developer',
     period: 'MAY 2026',
     badge: 'SOLO · TECHNICAL BUILD',
-    problem:
-      'Automating job-application tracking across email threads and AI workflows introduces hard multi-tenant security, privacy compliance, credential storage, and concurrent quota-enforcement challenges.',
-    approach:
-      'Built a solo multi-tenant Next.js 16 application backed by a typed Data Access Layer, RLS-enforced Supabase database, and shared client/server Zod contracts. Engineered a provider-agnostic LLM abstraction (Gemini, OpenRouter), Gmail API + GCP Pub/Sub ingestion with JWT verification, AES-256-GCM credential encryption, Redis rate limiting, Data Privacy Act (RA 10173) mandatory and just-in-time consent gates, atomic Postgres RPC counters to eliminate concurrent quota race conditions, and automated CI/CD via GitHub Actions, semantic-release, commitlint, and husky.',
+    summary:
+      'Solo multi-tenant job-hunting assistant built with Next.js 16 and Supabase RLS.',
+    highlights: [
+      'Enforced tenant isolation via Supabase RLS, a typed Data Access Layer, shared Zod contracts, and RA 10173 AI consent gates.',
+      'Built a provider-agnostic LLM layer (Gemini, OpenRouter), Gmail API + GCP Pub/Sub ingestion with JWT verification, AES-256-GCM encryption, and Redis rate limiting.',
+      'Eliminated concurrent AI quota race conditions with atomic Postgres RPC counters and automated CI/CD via GitHub Actions and semantic-release.',
+    ],
     stack: [
       'Next.js 16',
       'TypeScript',
@@ -103,10 +109,12 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
     role: 'Frontend Co-Builder',
     period: 'MAY 2026',
     badge: 'OPEN SOURCE · FRONTEND',
-    problem:
-      'Developers often spend more effort maintaining portfolio scaffolding, template wiring, and authenticated editing screens than presenting their engineering work.',
-    approach:
-      'Co-built an open-source portfolio builder and owned the frontend architecture, implementing dynamic portfolio rendering driven by a modular template registry and protected dashboard flows authenticated with Clerk.',
+    summary:
+      'Open-source developer portfolio builder removing boilerplate and template setup.',
+    highlights: [
+      'Co-built the platform and owned the frontend architecture using Next.js 16 (App Router) and Tailwind CSS 4.',
+      'Implemented dynamic portfolio rendering from a modular template registry and protected dashboard flows with Clerk authentication.',
+    ],
     stack: ['Next.js 16', 'App Router', 'TypeScript', 'Tailwind CSS 4', 'Clerk'],
     demoUrl: 'https://dev-frame-nine.vercel.app',
     repoUrl: 'https://github.com/RegieSanJuan/DevFrame',
@@ -118,10 +126,13 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
     role: 'Freelance Technical Consultant (Software)',
     period: 'NOV 2026',
     badge: 'FREELANCE · FULL-STACK & EMBEDDED',
-    problem:
-      'A student research team building an assistive arm-and-waist wearable for blind and visually impaired users needed faster obstacle-response software, unified PC-to-wearable orchestration, a caregiver alert channel, and phone-based crowd/noise detection without adding extra hardware.',
-    approach:
-      'Architected and built a multi-component software stack spanning ESP32-S3-CAM firmware updates (on-device LiDAR obstacle vibration, Wi-Fi reconnect), a .NET 8 Windows desktop server running local SmolVLM/SmolVLM2 vision inference with real-time CSV response logging and an obstacle-priority TCP noise relay, a Python Telegram bot and installable Guardian web app (live SOS acknowledgement, offline alerts, map view, and opt-in pattern-based route recognition), and an Expo + Kotlin Android wearer listening app with an in-memory PCM loudness detector and single-command Python setup/orchestration CLI.',
+    summary:
+      'AI-assisted wearable navigation and caregiver alert stack for blind and visually impaired users.',
+    highlights: [
+      'Updated ESP32-S3-CAM firmware (on-device LiDAR vibration, Wi-Fi reconnect) and a .NET 8 desktop server with local SmolVLM inference, CSV response logging, and an obstacle-priority TCP noise relay.',
+      'Built a Python Telegram bot and Guardian web app with live SOS acknowledgement, offline alerts, map tracking, and opt-in route recognition.',
+      'Created an Expo + Kotlin Android wearer loudness-listener app and a single-command Python setup/orchestration CLI.',
+    ],
     stack: [
       'C# / .NET 8',
       'Python',
@@ -148,10 +159,13 @@ export const ENTERPRISE_PROJECT: ProjectCaseStudy = {
   role: 'Data and AI Presales Engineer',
   period: 'AUG 2026 – PRESENT',
   badge: 'INTERNAL · CONFIDENTIAL',
-  problem:
-    'Internal sales and presales operations relied on fragmented tools and manual reporting across day-to-day campaigns and partner coordination, slowing down operational visibility.',
-  approach:
-    'Built full-stack internal applications with role-based access, automated reporting workflows, and AI-assisted data lookup, alongside ongoing internal partner tooling (in development). Backed by automated unit and integration tests and CI/CD pipelines across containerized cloud infrastructure.',
+  summary:
+    'Internal full-stack sales, reporting, and partner workflow tools replacing fragmented manual processes.',
+  highlights: [
+    'Built role-based internal web applications with automated reporting pipelines and IBM watsonx-assisted query features.',
+    'Developing ongoing internal partner workflow tooling (in development).',
+    'Backed delivery with automated xUnit/Vitest test suites and GitHub Actions CI/CD across containerized cloud services.',
+  ],
   stack: [
     'React',
     'TypeScript',
